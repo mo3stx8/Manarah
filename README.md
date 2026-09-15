@@ -1,4 +1,4 @@
-# Manarah Port Authority Management System
+# Manarah Port Management System
 
 An enterprise-grade, role-based Port Operations and Logistics Management System designed for Manarah Port. This application integrates a high-performance **Laravel 12** REST API with a modern **React 18 / Vite / TypeScript** frontend, offering real-time updates, dual-language support (English/Arabic), and specialized modules for every port operation role.
 
