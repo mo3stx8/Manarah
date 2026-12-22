@@ -128,9 +128,9 @@ export function ForgotPasswordVerification({ language, onToggleLanguage, onNavig
 
       <div className="hidden md:flex md:w-1/2 relative bg-primary items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src="/port_background.png" alt="Port Background" className="w-full h-full object-cover opacity-40 select-none pointer-events-none mix-blend-luminosity" />
+          <img src="/login-photo.jpg" alt="Manarah Port" className="w-full h-full object-cover object-center select-none pointer-events-none" />
         </div>
-        <div className="absolute inset-0 bg-black/50 z-0"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/40 z-0"></div>
         <div className="relative z-10 flex flex-col items-center text-center p-12 mt-12 w-full max-w-lg">
           <h2 className="text-4xl lg:text-5xl font-black text-white mb-6 tracking-wide drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)]">MANARAH PORT</h2>
           <div className="w-20 h-1 bg-white/50 mb-8 rounded-sm"></div>

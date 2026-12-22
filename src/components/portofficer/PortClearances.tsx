@@ -241,25 +241,25 @@ export function PortClearances({ language }: PortClearancesProps) {
 
   if (loading) {
     return (
-      <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full flex items-center justify-center">
+      <div className="p-6 min-h-full flex items-center justify-center">
         <LoadingIndicator type="line-spinner" size="lg" label={isRTL ? 'جاري تحميل البيانات...' : 'Loading data...'} />
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full space-y-6">
+    <div className="p-6 min-h-full space-y-6">
       {/* ── Toast Notifications ─────────────────────────────────────────────── */}
       <Toast toasts={toasts} dismiss={dismiss} />
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">{isRTL ? 'تصاريح مغادرة الميناء' : 'Port Clearances'}</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{isRTL ? 'إصدار وإدارة تصاريح مغادرة السفن' : 'Issue and Manage Vessel Departure Clearances'}</p>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">{isRTL ? 'تصاريح مغادرة الميناء' : 'Port Clearances'}</h1>
+          <p className="text-[var(--text-secondary)] text-sm mt-1">{isRTL ? 'إصدار وإدارة تصاريح مغادرة السفن' : 'Issue and Manage Vessel Departure Clearances'}</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={loadData} disabled={loading} className="border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center">
+          <button onClick={loadData} disabled={loading} className="border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] hover:text-[var(--text-primary)] px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center">
             {loading ? <LoadingIndicator type="line-spinner" size="xs" /> : <RefreshCw className="w-4 h-4" />}
             {isRTL ? 'تحديث' : 'Refresh'}
           </button>
@@ -275,12 +275,12 @@ export function PortClearances({ language }: PortClearancesProps) {
         ].map((item, i) => {
           const Icon = item.icon;
           return (
-            <div key={i} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 shadow-sm flex items-center justify-between">
+            <div key={i} className="card-base p-5 flex items-center justify-between">
               <div>
-                <div className={`text-3xl font-bold ${item.color === 'green' ? 'text-green-700 dark:text-green-400' : item.color === 'amber' ? 'text-amber-700 dark:text-amber-400' : 'text-red-700 dark:text-red-400'} mb-1`}>{item.count}</div>
-                <div className="text-sm text-slate-500 dark:text-slate-400">{item.label}</div>
+                <div className={`text-3xl font-bold ${item.color === 'green' ? 'text-[hsl(var(--success))]' : item.color === 'amber' ? 'text-[hsl(var(--warning))]' : 'text-[hsl(var(--danger))]'} mb-1`}>{item.count}</div>
+                <div className="text-sm text-[var(--text-secondary)]">{item.label}</div>
               </div>
-              <Icon className={`w-8 h-8 ${item.color === 'green' ? 'text-green-600 dark:text-green-400' : item.color === 'amber' ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'} opacity-60`} />
+              <Icon className={`w-8 h-8 ${item.color === 'green' ? 'text-[hsl(var(--success))]' : item.color === 'amber' ? 'text-[hsl(var(--warning))]' : 'text-[hsl(var(--danger))]'} opacity-60`} />
             </div>
           );
         })}
@@ -292,14 +292,14 @@ export function PortClearances({ language }: PortClearancesProps) {
           const isApproving = approvingIds.has(clearance.id);
 
           return (
-            <div key={clearance.id} className={`bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 ${getCardBorderColor(clearance.status)} rounded-lg p-5 shadow-sm transition-all duration-300`}>
+            <div key={clearance.id} className={`card-base p-5 ${getCardBorderColor(clearance.status)} transition-all duration-300`}>
               {/* Card Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   {getStatusIcon(clearance.status)}
                   <div>
-                    <h3 className="text-slate-900 dark:text-slate-50 font-semibold">{clearance.clearanceId}</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{isRTL ? 'رقم التصريح' : 'Clearance ID'}</p>
+                    <h3 className="text-[var(--text-primary)] font-semibold">{clearance.clearanceId}</h3>
+                    <p className="text-xs text-[var(--text-secondary)]">{isRTL ? 'رقم التصريح' : 'Clearance ID'}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -307,29 +307,29 @@ export function PortClearances({ language }: PortClearancesProps) {
                   <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${getStatusBadge(clearance.status)}`}>
                     {getStatusLabel(clearance.status)}
                   </span>
-                  <button onClick={() => viewQRCode(clearance)} className="p-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors">
-                    <QrCode className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                  <button onClick={() => viewQRCode(clearance)} className="p-2 bg-[var(--surface-highlight)] hover:bg-[var(--surface)] rounded-lg transition-colors">
+                    <QrCode className="w-4 h-4 text-[var(--text-secondary)]" />
                   </button>
                 </div>
               </div>
 
               {/* Card Body */}
               <div className="space-y-2 mb-4">
-                <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                  <Ship className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                <div className="flex items-center gap-2 p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                  <Ship className="w-4 h-4 text-primary" />
                   <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{isRTL ? 'السفينة' : 'Vessel'}</p>
-                    <p className="text-slate-900 dark:text-slate-50 font-medium text-sm">{clearance.vessel}</p>
+                    <p className="text-xs text-[var(--text-secondary)]">{isRTL ? 'السفينة' : 'Vessel'}</p>
+                    <p className="text-[var(--text-primary)] font-medium text-sm">{clearance.vessel}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'الميناء التالي' : 'Next Port'}</p>
-                    <p className="text-slate-900 dark:text-slate-50 font-medium text-sm">{clearance.nextPort}</p>
+                  <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                    <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'الميناء التالي' : 'Next Port'}</p>
+                    <p className="text-[var(--text-primary)] font-medium text-sm">{clearance.nextPort}</p>
                   </div>
-                  <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'الوقت المتبقي' : 'Time Remaining'}</p>
+                  <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                    <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'الوقت المتبقي' : 'Time Remaining'}</p>
                     <p className={`font-bold text-sm ${getHoursColor(clearance.hoursRemaining)}`}>
                       {clearance.hoursRemaining < 0 ? (isRTL ? 'منتهي' : 'Expired') : `${clearance.hoursRemaining}h`}
                     </p>
@@ -337,13 +337,13 @@ export function PortClearances({ language }: PortClearancesProps) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'وقت الإصدار' : 'Issue Time'}</p>
-                    <p className="text-slate-900 dark:text-slate-50 text-sm">{clearance.issueTime}</p>
+                  <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                    <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'وقت الإصدار' : 'Issue Time'}</p>
+                    <p className="text-[var(--text-primary)] text-sm">{clearance.issueTime}</p>
                   </div>
-                  <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'وقت الانتهاء' : 'Expiry Time'}</p>
-                    <p className="text-slate-900 dark:text-slate-50 text-sm">{clearance.expiryTime || '-'}</p>
+                  <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                    <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'وقت الانتهاء' : 'Expiry Time'}</p>
+                    <p className="text-[var(--text-primary)] text-sm">{clearance.expiryTime || '-'}</p>
                   </div>
                 </div>
               </div>
@@ -355,11 +355,11 @@ export function PortClearances({ language }: PortClearancesProps) {
               ──────────────────────────────────────────────────────────────── */}
 
               {clearance.status === 'pending_clearance' && (
-                <div className="flex gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                <div className="flex gap-2 mt-4 pt-4 border-t border-[var(--border-color)]">
                   <button
                     onClick={() => handleApprove(clearance.id)}
                     disabled={isApproving}
-                    className="flex-1 flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed text-white py-2 rounded-lg text-sm font-medium transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 bg-[hsl(var(--success))] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-white py-2 rounded-lg text-sm font-medium transition-colors"
                   >
                     {isApproving
                       ? <LoadingIndicator type="line-spinner" size="xs" className="text-white" />
@@ -370,7 +370,7 @@ export function PortClearances({ language }: PortClearancesProps) {
                   <button
                     onClick={() => openRejectModal(clearance.id)}
                     disabled={isApproving}
-                    className="flex-1 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white py-2 rounded-lg text-sm font-medium transition-colors"
+                    className="flex-1 bg-[hsl(var(--danger))] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-white py-2 rounded-lg text-sm font-medium transition-colors"
                   >
                     {isRTL ? 'رفض' : 'Reject'}
                   </button>
@@ -379,11 +379,11 @@ export function PortClearances({ language }: PortClearancesProps) {
 
               {/* Approved: green confirmation banner + PDF link */}
               {clearance.status === 'clearance_approved' && (
-                <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                <div className="mt-4 pt-4 border-t border-[var(--border-color)] space-y-2">
                   {/* Green "Approved" confirmation banner — always mounted once approved */}
-                  <div className="flex items-center gap-2 px-3 py-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800/40 rounded-lg">
-                    <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
-                    <span className="text-green-700 dark:text-green-400 text-sm font-semibold">
+                  <div className="flex items-center gap-2 px-3 py-2 bg-[var(--success)]/10 border border-[hsl(var(--success))]/20 rounded-lg">
+                    <CheckCircle className="w-4 h-4 text-[hsl(var(--success))] shrink-0" />
+                    <span className="text-[hsl(var(--success))] text-sm font-semibold">
                       {isRTL ? 'تمت الموافقة على التصريح' : 'Clearance Approved'}
                     </span>
                   </div>
@@ -391,7 +391,7 @@ export function PortClearances({ language }: PortClearancesProps) {
                   {clearance.certificate_path && (
                     <button
                       onClick={() => window.open(`${API_BASE_URL}${clearance.certificate_path}`, '_blank')}
-                      className="flex items-center justify-center gap-2 w-full bg-blue-100 hover:bg-blue-200 text-blue-700 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 dark:text-blue-400 py-2 rounded-lg text-sm font-semibold transition-colors"
+                      className="flex items-center justify-center gap-2 w-full bg-primary/10 hover:bg-primary/20 text-primary py-2 rounded-lg text-sm font-semibold transition-colors"
                     >
                       <Download className="w-4 h-4" />
                       {isRTL ? 'عرض الشهادة (PDF)' : 'View Certificate (PDF)'}
@@ -405,9 +405,9 @@ export function PortClearances({ language }: PortClearancesProps) {
       </div>
 
       {clearances.length === 0 && (
-        <div className="bg-white dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg p-12 text-center">
-          <FileCheck className="w-14 h-14 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
-          <p className="text-slate-500 dark:text-slate-400">{isRTL ? 'لا توجد تصاريح مغادرة' : 'No clearances issued yet'}</p>
+        <div className="card-base p-12 text-center border border-dashed">
+          <FileCheck className="w-14 h-14 text-[var(--text-disabled)] mx-auto mb-4" />
+          <p className="text-[var(--text-secondary)]">{isRTL ? 'لا توجد تصاريح مغادرة' : 'No clearances issued yet'}</p>
         </div>
       )}
 
@@ -416,26 +416,26 @@ export function PortClearances({ language }: PortClearancesProps) {
       {/* ── Inline Rejection Reason Modal ──────────────────────────────────── */}
       {rejectTargetId && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 max-w-md w-full shadow-2xl">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 max-w-md w-full shadow-2xl">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                <div className="p-2 bg-[var(--danger)]/10 rounded-lg">
+                  <AlertCircle className="w-5 h-5 text-[hsl(var(--danger))]" />
                 </div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+                <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                   {isRTL ? 'رفض التصريح' : 'Reject Clearance'}
                 </h3>
               </div>
               <button
                 onClick={() => { setRejectTargetId(null); setRejectReason(''); }}
-                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-[var(--surface-highlight)] rounded-lg transition-colors"
               >
-                <X className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+                <X className="w-5 h-5 text-[var(--text-secondary)]" />
               </button>
             </div>
 
             <div className="mb-5">
-              <label className="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-2">
+              <label className="block text-[var(--text-primary)] text-sm font-semibold mb-2">
                 {isRTL ? 'سبب الرفض *' : 'Rejection Reason *'}
               </label>
               <textarea
@@ -443,21 +443,21 @@ export function PortClearances({ language }: PortClearancesProps) {
                 onChange={(e) => setRejectReason(e.target.value)}
                 rows={4}
                 placeholder={isRTL ? 'أدخل سبب الرفض بوضوح...' : 'Enter rejection reason clearly...'}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/30 resize-none transition-colors"
+                className="w-full px-3 py-2 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--danger))]/30 resize-none transition-colors"
               />
             </div>
 
             <div className="flex gap-3">
               <button
                 onClick={() => { setRejectTargetId(null); setRejectReason(''); }}
-                className="flex-1 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 py-2.5 rounded-lg font-medium transition-colors"
+                className="flex-1 border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] py-2.5 rounded-lg font-medium transition-colors"
               >
                 {isRTL ? 'إلغاء' : 'Cancel'}
               </button>
               <button
                 onClick={handleRejectConfirm}
                 disabled={!rejectReason.trim() || rejecting}
-                className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-slate-300 dark:disabled:bg-slate-600 disabled:cursor-not-allowed text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-[hsl(var(--danger))] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
               >
                 {rejecting ? <LoadingIndicator type="line-spinner" size="xs" className="text-white" /> : <AlertCircle className="w-4 h-4" />}
                 {isRTL ? 'تأكيد الرفض' : 'Confirm Reject'}
@@ -470,29 +470,29 @@ export function PortClearances({ language }: PortClearancesProps) {
       {/* ── QR Code Modal ──────────────────────────────────────────────────── */}
       {showQRModal && selectedClearance && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 max-w-md w-full shadow-2xl">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 max-w-md w-full shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'رمز QR للتصريح' : 'Clearance QR Code'}</h3>
-              <button onClick={() => setShowQRModal(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
-                <X className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]">{isRTL ? 'رمز QR للتصريح' : 'Clearance QR Code'}</h3>
+              <button onClick={() => setShowQRModal(false)} className="p-2 hover:bg-[var(--surface-highlight)] rounded-lg transition-colors">
+                <X className="w-5 h-5 text-[var(--text-secondary)]" />
               </button>
             </div>
-            <div className="bg-white p-6 rounded-lg border border-slate-200 mb-4">
-              <div className="aspect-square bg-gradient-to-br from-blue-600 to-blue-900 rounded-lg flex items-center justify-center">
+            <div className="bg-white p-6 rounded-lg border border-[var(--border-color)] mb-4">
+              <div className="aspect-square bg-gradient-to-br from-primary to-primary/70 rounded-lg flex items-center justify-center">
                 <QrCode className="w-40 h-40 text-white" />
               </div>
             </div>
             <div className="space-y-2 mb-4">
-              <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'رقم التصريح' : 'Clearance ID'}</p>
-                <p className="text-slate-900 dark:text-slate-50 font-semibold">{selectedClearance.clearanceId}</p>
+              <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'رقم التصريح' : 'Clearance ID'}</p>
+                <p className="text-[var(--text-primary)] font-semibold">{selectedClearance.clearanceId}</p>
               </div>
-              <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{isRTL ? 'السفينة' : 'Vessel'}</p>
-                <p className="text-slate-900 dark:text-slate-50 font-semibold">{selectedClearance.vessel}</p>
+              <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                <p className="text-xs text-[var(--text-secondary)] mb-1">{isRTL ? 'السفينة' : 'Vessel'}</p>
+                <p className="text-[var(--text-primary)] font-semibold">{selectedClearance.vessel}</p>
               </div>
             </div>
-            <p className="text-center text-slate-500 dark:text-slate-400 text-sm">{isRTL ? 'امسح هذا الرمز للتحقق من صحة التصريح' : 'Scan this code to validate the clearance'}</p>
+            <p className="text-center text-[var(--text-secondary)] text-sm">{isRTL ? 'امسح هذا الرمز للتحقق من صحة التصريح' : 'Scan this code to validate the clearance'}</p>
           </div>
         </div>
       )}

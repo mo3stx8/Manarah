@@ -118,70 +118,70 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
 
   if (loading) {
     return (
-      <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full flex items-center justify-center">
+      <div className="p-6 min-h-full flex items-center justify-center">
         <LoadingIndicator type="line-spinner" size="lg" label={isRTL ? 'جاري تحميل البيانات...' : 'Loading data...'} />
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full space-y-6">
+    <div className="p-6 min-h-full space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">{isRTL ? 'جدولة السفن والأرصفة' : 'Ship & Berth Scheduling'}</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{isRTL ? 'إدارة المخطط الزمني للسفن وتعيين الأرصفة' : 'Manage Vessel Timeline & Assign Berths'}</p>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">{isRTL ? 'جدولة السفن والأرصفة' : 'Ship & Berth Scheduling'}</h1>
+          <p className="text-[var(--text-secondary)] text-sm mt-1">{isRTL ? 'إدارة المخطط الزمني للسفن وتعيين الأرصفة' : 'Manage Vessel Timeline & Assign Berths'}</p>
         </div>
-        <button onClick={loadData} disabled={loading} className="border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center">
+        <button onClick={loadData} disabled={loading} className="border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] hover:text-[var(--text-primary)] px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center">
           {loading ? <LoadingIndicator type="line-spinner" size="xs" /> : <RefreshCw className="w-4 h-4" />}
           {isRTL ? 'تحديث' : 'Refresh'}
         </button>
       </div>
 
       {/* Scheduled Anchorage Handoffs */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm overflow-hidden">
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700">
-          <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-            <Inbox className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+      <div className="card-base overflow-hidden">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--border-color)]">
+          <div className="p-2 bg-primary/10 rounded-lg">
+            <Inbox className="w-4 h-4 text-primary" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'إسناد طلبات الرسو المقررة' : 'Scheduled Anchorage Handoffs'}</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-xs">{isRTL ? 'طلبات تم تعيين رصيف لها بواسطة مشرف الرصيف' : 'Approved by Wharf Officer — ready for entry'}</p>
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">{isRTL ? 'إسناد طلبات الرسو المقررة' : 'Scheduled Anchorage Handoffs'}</h2>
+            <p className="text-[var(--text-secondary)] text-xs">{isRTL ? 'طلبات تم تعيين رصيف لها بواسطة مشرف الرصيف' : 'Approved by Wharf Officer — ready for entry'}</p>
           </div>
           {scheduledAnchorage.length > 0 && (
-            <span className="ml-auto inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">{scheduledAnchorage.length}</span>
+            <span className="ml-auto inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">{scheduledAnchorage.length}</span>
           )}
         </div>
 
         {scheduledAnchorage.length === 0 ? (
           <div className="py-10 text-center">
-            <CheckCircle className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-            <p className="text-slate-500 dark:text-slate-400 text-sm">{isRTL ? 'لا توجد إسنادات مجدولة حالياً' : 'No scheduled handoffs at the moment'}</p>
+            <CheckCircle className="w-10 h-10 text-[var(--text-disabled)] mx-auto mb-2" />
+            <p className="text-[var(--text-secondary)] text-sm">{isRTL ? 'لا توجد إسنادات مجدولة حالياً' : 'No scheduled handoffs at the moment'}</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-200 dark:divide-slate-700">
+          <div className="divide-y divide-[var(--border-color)]">
             {scheduledAnchorage.map((item) => (
-              <div key={item.id} className="px-5 py-4 flex items-start justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/25 transition-colors">
+              <div key={item.id} className="px-5 py-4 flex items-start justify-between gap-4 hover:bg-[var(--surface-highlight)]/50 transition-colors">
                 <div className="flex items-start gap-3">
-                  <div className="p-2.5 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                    <Ship className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                  <div className="p-2.5 bg-primary/10 rounded-lg">
+                    <Ship className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="text-slate-900 dark:text-slate-50 font-semibold">{item.vessel?.name}</div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <div className="text-[var(--text-primary)] font-semibold">{item.vessel?.name}</div>
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)] mt-1">
                       <span className="font-mono">IMO: {item.vessel?.imo_number}</span>
                       <span className="flex items-center gap-1"><Anchor className="w-3 h-3" />{item.wharf?.name}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{new Date(item.docking_time).toLocaleString(isRTL ? 'ar-SA' : 'en-US')}</span>
                       <span>{item.duration}h</span>
                     </div>
-                    {item.reason && <p className="text-slate-400 dark:text-slate-500 text-xs mt-1 line-clamp-1">{item.reason}</p>}
+                    {item.reason && <p className="text-[var(--text-muted)] text-xs mt-1 line-clamp-1">{item.reason}</p>}
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
                     {isRTL ? 'جاهز للدخول' : 'Ready for Entry'}
                   </span>
-                  <p className="text-slate-400 dark:text-slate-500 text-[10px] mt-1">
+                  <p className="text-[var(--text-muted)] text-[10px] mt-1">
                     {isRTL ? 'أُسند:' : 'Assigned:'} {new Date(item.wharf_assigned_at).toLocaleDateString()}
                   </p>
                 </div>
@@ -193,10 +193,10 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Vessels Awaiting Berth */}
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 shadow-sm">
-          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
-            <Ship className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'سفن تنتظر الجدولة' : 'Vessels Awaiting Schedule'}</h2>
+        <div className="card-base p-5">
+          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-[var(--border-color)]">
+            <Ship className="w-4 h-4 text-[hsl(var(--warning))]" />
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">{isRTL ? 'سفن تنتظر الجدولة' : 'Vessels Awaiting Schedule'}</h2>
           </div>
           {awaitingVessels.length > 0 ? (
             <div className="space-y-2 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 300px)' }}>
@@ -206,18 +206,18 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
                   onClick={() => setSelectedVessel(vessel)}
                   className={`p-3 rounded-lg border cursor-pointer transition-colors ${
                     selectedVessel?.id === vessel.id
-                      ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-300 dark:border-blue-700'
-                      : 'bg-slate-50 dark:bg-slate-700/25 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700/50'
+                      ? 'bg-primary/10 border-primary/40'
+                      : 'bg-[var(--surface-highlight)]/40 border-[var(--border-color)] hover:bg-[var(--surface-highlight)]'
                   }`}
                 >
                   <div className="flex items-start justify-between mb-1">
-                    <h3 className="text-slate-900 dark:text-slate-50 font-medium text-sm">{vessel.name}</h3>
-                    {selectedVessel?.id === vessel.id && <CheckCircle className="w-4 h-4 text-blue-700 dark:text-blue-400" />}
+                    <h3 className="text-[var(--text-primary)] font-medium text-sm">{vessel.name}</h3>
+                    {selectedVessel?.id === vessel.id && <CheckCircle className="w-4 h-4 text-primary" />}
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  <div className="flex items-center gap-1 text-xs text-[var(--text-secondary)] mb-1">
                     <Ship className="w-3 h-3" />{vessel.type}
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-1 text-xs text-[var(--text-secondary)]">
                     <Clock className="w-3 h-3" />{new Date(vessel.arrival).toLocaleString(isRTL ? 'ar-SA' : 'en-US')}
                   </div>
                 </div>
@@ -225,8 +225,8 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
             </div>
           ) : (
             <div className="text-center py-10">
-              <Ship className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
-              <p className="text-slate-500 dark:text-slate-400 text-sm">{isRTL ? 'لا توجد سفن تنتظر' : 'No vessels awaiting schedule'}</p>
+              <Ship className="w-10 h-10 text-[var(--text-disabled)] mx-auto mb-3" />
+              <p className="text-[var(--text-secondary)] text-sm">{isRTL ? 'لا توجد سفن تنتظر' : 'No vessels awaiting schedule'}</p>
             </div>
           )}
         </div>
@@ -234,24 +234,24 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
         {/* Timeline & Assignment */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Timeline */}
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 shadow-sm">
-            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
-              <Calendar className="w-4 h-4 text-blue-700 dark:text-blue-400" />
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'المخطط الزمني للأرصفة (48 ساعة)' : 'Berth Timeline (48 Hours)'}</h2>
+          <div className="card-base p-5">
+            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-[var(--border-color)]">
+              <Calendar className="w-4 h-4 text-primary" />
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">{isRTL ? 'المخطط الزمني للأرصفة (48 ساعة)' : 'Berth Timeline (48 Hours)'}</h2>
             </div>
 
             <div className="w-full overflow-x-auto pb-2">
               <div className="min-w-[640px]">
-                <div className="flex pt-2 pb-3 mb-3 border-b border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 text-xs">
+                <div className="flex pt-2 pb-3 mb-3 border-b border-[var(--border-color)] text-[var(--text-muted)] text-xs">
                   <div className="w-28 flex-shrink-0 font-medium">{isRTL ? 'الرصيف' : 'Wharf'}</div>
                   <div className="flex-1 relative">
                     <div className="absolute left-0 -top-5 transform -translate-x-1/2 text-xs">00:00 (Today)</div>
                     <div className="absolute left-1/2 -top-5 transform -translate-x-1/2 text-xs">00:00 (Tomorrow)</div>
                     <div className="absolute right-0 -top-5 transform translate-x-1/2 text-xs">00:00 (Day 3)</div>
-                    <div className="w-full flex justify-between h-2 border-l border-r border-slate-200 dark:border-slate-700 relative">
-                      <div className="absolute left-1/4 h-2 border-l border-slate-200 dark:border-slate-700" />
-                      <div className="absolute left-1/2 h-4 border-l border-slate-300 dark:border-slate-600 -top-2" />
-                      <div className="absolute left-3/4 h-2 border-l border-slate-200 dark:border-slate-700" />
+                    <div className="w-full flex justify-between h-2 border-l border-r border-[var(--border-color)] relative">
+                      <div className="absolute left-1/4 h-2 border-l border-[var(--border-color)]" />
+                      <div className="absolute left-1/2 h-4 border-l border-[var(--border-color)] -top-2" />
+                      <div className="absolute left-3/4 h-2 border-l border-[var(--border-color)]" />
                     </div>
                   </div>
                 </div>
@@ -264,18 +264,18 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
                       <div
                         key={wharf.id}
                         onClick={() => setSelectedWharf(wharf)}
-                        className={`flex items-center cursor-pointer p-2 rounded-lg transition-colors ${isSelected ? 'bg-blue-50 dark:bg-blue-900/20 ring-1 ring-blue-300 dark:ring-blue-700' : 'hover:bg-slate-50 dark:hover:bg-slate-700/25'}`}
+                        className={`flex items-center cursor-pointer p-2 rounded-lg transition-colors ${isSelected ? 'bg-primary/10 ring-1 ring-primary/40' : 'hover:bg-[var(--surface-highlight)]/50'}`}
                       >
                         <div className="w-28 flex-shrink-0 pr-3">
-                          <h4 className={`font-medium text-sm truncate ${isSelected ? 'text-blue-700 dark:text-blue-400' : 'text-slate-900 dark:text-slate-50'}`}>{wharf.name}</h4>
-                          <span className="text-xs text-slate-400 dark:text-slate-500">{wharf.capacity} DWT</span>
+                          <h4 className={`font-medium text-sm truncate ${isSelected ? 'text-primary' : 'text-[var(--text-primary)]'}`}>{wharf.name}</h4>
+                          <span className="text-xs text-[var(--text-muted)]">{wharf.capacity} DWT</span>
                         </div>
-                        <div className="flex-1 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg relative overflow-hidden border border-slate-200 dark:border-slate-600">
+                        <div className="flex-1 h-10 bg-[var(--surface-highlight)]/60 rounded-lg relative overflow-hidden border border-[var(--border-color)]">
                           {scheduledVessels.map(v => {
                             const style = getPositionStyle(v.arrival, v.departure);
                             const bgClass = (v.status === 'docked' || v.status === 'loading' || v.status === 'unloading')
-                              ? 'bg-green-500 dark:bg-green-600'
-                              : 'bg-blue-500 dark:bg-blue-600';
+                              ? 'bg-[hsl(var(--success))]'
+                              : 'bg-primary';
                             return (
                               <div
                                 key={v.id}
@@ -297,48 +297,48 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
           </div>
 
           {/* Assignment Panel */}
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50 mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">{isRTL ? 'جدولة رصيف' : 'Schedule Berth'}</h2>
+          <div className="card-base p-5">
+            <h2 className="text-base font-semibold text-[var(--text-primary)] mb-4 pb-3 border-b border-[var(--border-color)]">{isRTL ? 'جدولة رصيف' : 'Schedule Berth'}</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div className="space-y-3">
-                <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-1 font-medium uppercase tracking-wider">{isRTL ? 'السفينة المحددة' : 'Selected Vessel'}</p>
+                <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                  <p className="text-xs text-[var(--text-secondary)] mb-1 font-medium uppercase tracking-wider">{isRTL ? 'السفينة المحددة' : 'Selected Vessel'}</p>
                   {selectedVessel ? (
                     <div className="flex items-center justify-between">
-                      <p className="text-slate-900 dark:text-slate-50 font-semibold">{selectedVessel.name}</p>
-                      <Ship className="w-4 h-4 text-slate-400" />
+                      <p className="text-[var(--text-primary)] font-semibold">{selectedVessel.name}</p>
+                      <Ship className="w-4 h-4 text-[var(--text-muted)]" />
                     </div>
                   ) : (
-                    <p className="text-slate-400 dark:text-slate-500 italic text-sm">{isRTL ? 'اضغط على سفينة في القائمة' : 'Click a vessel from the list'}</p>
+                    <p className="text-[var(--text-muted)] italic text-sm">{isRTL ? 'اضغط على سفينة في القائمة' : 'Click a vessel from the list'}</p>
                   )}
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-700/25 rounded-lg border border-slate-200 dark:border-slate-700">
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-1 font-medium uppercase tracking-wider">{isRTL ? 'الرصيف المحدد' : 'Selected Wharf'}</p>
+                <div className="p-3 bg-[var(--surface-highlight)]/40 rounded-lg border border-[var(--border-color)]">
+                  <p className="text-xs text-[var(--text-secondary)] mb-1 font-medium uppercase tracking-wider">{isRTL ? 'الرصيف المحدد' : 'Selected Wharf'}</p>
                   {selectedWharf ? (
                     <div className="flex items-center justify-between">
-                      <p className="text-slate-900 dark:text-slate-50 font-semibold">{selectedWharf.name}</p>
-                      <Anchor className="w-4 h-4 text-slate-400" />
+                      <p className="text-[var(--text-primary)] font-semibold">{selectedWharf.name}</p>
+                      <Anchor className="w-4 h-4 text-[var(--text-muted)]" />
                     </div>
                   ) : (
-                    <p className="text-slate-400 dark:text-slate-500 italic text-sm">{isRTL ? 'اضغط على رصيف في المخطط الزمني' : 'Click a wharf from the timeline'}</p>
+                    <p className="text-[var(--text-muted)] italic text-sm">{isRTL ? 'اضغط على رصيف في المخطط الزمني' : 'Click a wharf from the timeline'}</p>
                   )}
                 </div>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider mb-1">{isRTL ? 'وقت الوصول المتوقع (ETA)' : 'Estimated Arrival (ETA)'}</label>
-                  <input type="datetime-local" value={etaInput} onChange={(e) => setEtaInput(e.target.value)} className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors text-sm" />
+                  <label className="block text-xs text-[var(--text-secondary)] font-medium uppercase tracking-wider mb-1">{isRTL ? 'وقت الوصول المتوقع (ETA)' : 'Estimated Arrival (ETA)'}</label>
+                  <input type="datetime-local" value={etaInput} onChange={(e) => setEtaInput(e.target.value)} className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg px-3 py-2 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors text-sm" />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider mb-1">{isRTL ? 'وقت المغادرة المتوقع (ETD)' : 'Estimated Departure (ETD)'}</label>
-                  <input type="datetime-local" value={etdInput} onChange={(e) => setEtdInput(e.target.value)} className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors text-sm" />
+                  <label className="block text-xs text-[var(--text-secondary)] font-medium uppercase tracking-wider mb-1">{isRTL ? 'وقت المغادرة المتوقع (ETD)' : 'Estimated Departure (ETD)'}</label>
+                  <input type="datetime-local" value={etdInput} onChange={(e) => setEtdInput(e.target.value)} className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg px-3 py-2 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors text-sm" />
                 </div>
               </div>
             </div>
 
-            <button onClick={handleAssignBerth} disabled={!selectedVessel || !selectedWharf || !etaInput || !etdInput || assigning} className="w-full bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-600 disabled:cursor-not-allowed text-white py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+            <button onClick={handleAssignBerth} disabled={!selectedVessel || !selectedWharf || !etaInput || !etdInput || assigning} className="w-full bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed text-primary-foreground py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
               {assigning ? <LoadingIndicator type="line-spinner" size="xs" className="text-white" /> : <Calendar className="w-4 h-4" />}
               {isRTL ? 'تأكيد الجدولة' : 'Confirm Schedule'}
             </button>
@@ -349,13 +349,13 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
       {/* Conflict Warning Modal */}
       {showConflictWarning && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-slate-800 border border-red-200 dark:border-red-900/30 rounded-xl p-6 max-w-md w-full shadow-2xl">
+          <div className="bg-[var(--bg-card)] border border-[hsl(var(--danger))]/30 rounded-xl p-6 max-w-md w-full shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg"><AlertTriangle className="w-5 h-5 text-red-700 dark:text-red-400" /></div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'تحذير جدول رصيف' : 'Scheduling Conflict'}</h3>
+              <div className="p-2 bg-[var(--danger)]/10 rounded-lg"><AlertTriangle className="w-5 h-5 text-[hsl(var(--danger))]" /></div>
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]">{isRTL ? 'تحذير جدول رصيف' : 'Scheduling Conflict'}</h3>
             </div>
-            <p className="text-slate-700 dark:text-slate-300 mb-6">{conflictMessage}</p>
-            <button onClick={() => setShowConflictWarning(false)} className="w-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 py-2.5 rounded-lg font-medium transition-colors">
+            <p className="text-[var(--text-secondary)] mb-6">{conflictMessage}</p>
+            <button onClick={() => setShowConflictWarning(false)} className="w-full border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] py-2.5 rounded-lg font-medium transition-colors">
               {isRTL ? 'إغلاق' : 'Close'}
             </button>
           </div>
@@ -365,29 +365,29 @@ export function BerthingManagement({ language }: BerthingManagementProps) {
       {/* Confirmation Modal */}
       {showConfirmModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 max-w-md w-full shadow-2xl">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 max-w-md w-full shadow-2xl">
             <div className="flex items-center gap-3 mb-5">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg"><CheckCircle className="w-5 h-5 text-blue-700 dark:text-blue-400" /></div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'تأكيد الجدولة' : 'Confirm Schedule'}</h3>
+              <div className="p-2 bg-primary/10 rounded-lg"><CheckCircle className="w-5 h-5 text-primary" /></div>
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]">{isRTL ? 'تأكيد الجدولة' : 'Confirm Schedule'}</h3>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-700/25 rounded-lg p-4 mb-5 space-y-3 border border-slate-200 dark:border-slate-700">
+            <div className="bg-[var(--surface)] rounded-lg p-4 mb-5 space-y-3 border border-[var(--border-color)]">
               {[
                 { label: isRTL ? 'السفينة' : 'Vessel', value: selectedVessel?.name },
                 { label: isRTL ? 'الرصيف' : 'Wharf', value: selectedWharf?.name },
                 { label: isRTL ? 'وصول' : 'Arrival', value: new Date(etaInput).toLocaleString() },
                 { label: isRTL ? 'مغادرة' : 'Departure', value: new Date(etdInput).toLocaleString() },
               ].map((item, i) => (
-                <div key={i} className={`flex items-center justify-between ${i < 3 ? 'pb-2 border-b border-slate-200 dark:border-slate-700' : ''}`}>
-                  <span className="text-slate-500 dark:text-slate-400 text-sm">{item.label}</span>
-                  <span className="text-slate-900 dark:text-slate-50 font-medium text-sm">{item.value}</span>
+                <div key={i} className={`flex items-center justify-between ${i < 3 ? 'pb-2 border-b border-[var(--border-color)]' : ''}`}>
+                  <span className="text-[var(--text-secondary)] text-sm">{item.label}</span>
+                  <span className="text-[var(--text-primary)] font-medium text-sm">{item.value}</span>
                 </div>
               ))}
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setShowConfirmModal(false)} disabled={assigning} className="flex-1 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 py-2.5 rounded-lg font-medium transition-colors">
+              <button onClick={() => setShowConfirmModal(false)} disabled={assigning} className="flex-1 border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] disabled:opacity-50 py-2.5 rounded-lg font-medium transition-colors">
                 {isRTL ? 'إلغاء' : 'Cancel'}
               </button>
-              <button onClick={confirmAssignment} disabled={assigning} className="flex-1 bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+              <button onClick={confirmAssignment} disabled={assigning} className="flex-1 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
                 {assigning ? <LoadingIndicator type="line-spinner" size="xs" className="text-white" /> : <CheckCircle className="w-4 h-4" />}
                 {isRTL ? 'تأكيد' : 'Confirm'}
               </button>

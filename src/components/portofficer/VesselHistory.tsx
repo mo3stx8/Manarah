@@ -150,8 +150,8 @@ export function VesselHistory({ language, vesselId, onNavigate }: VesselHistoryP
             <ArrowLeft className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} />
           </button>
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-50 mb-2">{t.title}</h1>
-            <p className="text-slate-500 dark:text-slate-400">{isRTL ? 'اختر سفينة لعرض سجلها' : 'Select a vessel to view its history'}</p>
+            <h1 className="text-3xl font-bold text-[var(--text-primary)] mb-2">{t.title}</h1>
+            <p className="text-[var(--text-secondary)]">{isRTL ? 'اختر سفينة لعرض سجلها' : 'Select a vessel to view its history'}</p>
           </div>
         </div>
         <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] p-8">
@@ -208,7 +208,7 @@ export function VesselHistory({ language, vesselId, onNavigate }: VesselHistoryP
 
   // ─── Main History View ──────────────────────────────────────────────
   return (
-    <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full space-y-6">
+    <div className="p-6 min-h-full space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <button onClick={() => { setShowSelector(true); setActiveVesselId(''); setVesselData(null); setHistoryItems([]); }}
@@ -216,33 +216,33 @@ export function VesselHistory({ language, vesselId, onNavigate }: VesselHistoryP
             <ArrowLeft className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} />
           </button>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">{t.title}</h1>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{t.subtitle}</p>
+            <h1 className="text-2xl font-bold text-[var(--text-primary)]">{t.title}</h1>
+            <p className="text-[var(--text-secondary)] text-sm mt-1">{t.subtitle}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           {liveCount > 0 && (
-            <span className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-500 text-xs font-bold animate-pulse">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--success)]/10 border border-[hsl(var(--success))]/30 rounded-full text-[hsl(var(--success))] text-xs font-bold animate-pulse">
               <Radio className="w-3.5 h-3.5" /> {t.liveLabel}
             </span>
           )}
           <form onSubmit={handleSearch} className="flex gap-2">
             <div className="relative">
-              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400`} />
+              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]`} />
               <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={t.searchPlaceholder}
-                className={`w-full md:w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-50 rounded-lg py-2.5 ${isRTL ? 'pr-9 pl-4' : 'pl-9 pr-4'} focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-sm shadow-sm`} />
+                className={`w-full md:w-64 bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-lg py-2.5 ${isRTL ? 'pr-9 pl-4' : 'pl-9 pr-4'} focus:outline-none focus:ring-2 focus:ring-primary/30 text-sm shadow-sm placeholder-[var(--text-muted)]`} />
             </div>
-            <button type="submit" className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm">{t.search}</button>
+            <button type="submit" className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-medium text-sm">{t.search}</button>
           </form>
         </div>
       </div>
 
       {/* Master Record */}
       {vesselData && (
-        <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm p-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-blue-600 dark:bg-blue-500" />
-          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100 dark:border-slate-700/50">
-            <div className="w-14 h-14 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg flex items-center justify-center"><Ship className="w-7 h-7" /></div>
+        <div className="card-base p-6 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
+          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[var(--border-color)]">
+            <div className="w-14 h-14 bg-primary/10 text-primary rounded-lg flex items-center justify-center"><Ship className="w-7 h-7" /></div>
             <div>
               <h2 className="text-2xl font-bold text-[var(--text-primary)]">{vesselData.vesselName || vesselData.name}</h2>
               <div className="flex items-center gap-4 mt-2 text-sm text-[var(--text-secondary)]">
@@ -251,21 +251,21 @@ export function VesselHistory({ language, vesselId, onNavigate }: VesselHistoryP
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-slate-50 dark:bg-slate-700/25 border border-slate-200 dark:border-slate-700 rounded-lg p-3">
-              <div className="text-slate-500 dark:text-slate-400 text-xs mb-1">{isRTL ? 'العلم' : 'Flag'}</div>
-              <div className="text-slate-900 dark:text-slate-50 font-bold">{vesselData.flag}</div>
+            <div className="bg-[var(--surface-highlight)]/40 border border-[var(--border-color)] rounded-lg p-3">
+              <div className="text-[var(--text-secondary)] text-xs mb-1">{isRTL ? 'العلم' : 'Flag'}</div>
+              <div className="text-[var(--text-primary)] font-bold">{vesselData.flag}</div>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-700/25 border border-slate-200 dark:border-slate-700 rounded-lg p-3">
-              <div className="text-slate-500 dark:text-slate-400 text-xs mb-1">{isRTL ? 'النوع' : 'Type'}</div>
-              <div className="text-slate-900 dark:text-slate-50 font-bold">{vesselData.type}</div>
+            <div className="bg-[var(--surface-highlight)]/40 border border-[var(--border-color)] rounded-lg p-3">
+              <div className="text-[var(--text-secondary)] text-xs mb-1">{isRTL ? 'النوع' : 'Type'}</div>
+              <div className="text-[var(--text-primary)] font-bold">{vesselData.type}</div>
             </div>
-            <div className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-900/30 rounded-lg p-3">
-              <div className="text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1">{isRTL ? 'الوصول' : 'Arrivals'}</div>
-              <div className="text-emerald-800 dark:text-emerald-300 font-bold text-xl">{vesselData.totalArrivals || 1}</div>
+            <div className="bg-[var(--success)]/10 border border-[hsl(var(--success))]/20 rounded-lg p-3">
+              <div className="text-[hsl(var(--success))] text-xs font-semibold mb-1">{isRTL ? 'الوصول' : 'Arrivals'}</div>
+              <div className="text-[hsl(var(--success))] font-bold text-xl">{vesselData.totalArrivals || 1}</div>
             </div>
-            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/30 rounded-lg p-3">
-              <div className="text-blue-700 dark:text-blue-400 text-xs font-semibold mb-1">{isRTL ? 'التصاريح' : 'Clearances'}</div>
-              <div className="text-blue-800 dark:text-blue-300 font-bold text-xl">{vesselData.totalDepartures || 0}</div>
+            <div className="bg-primary/10 border border-primary/20 rounded-lg p-3">
+              <div className="text-primary text-xs font-semibold mb-1">{isRTL ? 'التصاريح' : 'Clearances'}</div>
+              <div className="text-primary font-bold text-xl">{vesselData.totalDepartures || 0}</div>
             </div>
           </div>
         </div>
@@ -288,30 +288,30 @@ export function VesselHistory({ language, vesselId, onNavigate }: VesselHistoryP
           <div className="relative border-l border-[var(--border-color)] ml-4 sm:ml-6 md:ml-8 space-y-10">
             {sortedHistoryItems.map((item, index) => (
               <div key={`${item.id}-${index}`} className="relative pl-8 sm:pl-10">
-                <span className="absolute -left-4 top-1.5 flex items-center justify-center w-8 h-8 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm z-10">
+                <span className="absolute -left-4 top-1.5 flex items-center justify-center w-8 h-8 bg-[var(--bg-card)] rounded-full border border-[var(--border-color)] shadow-sm z-10">
                   {getEventIcon(item.type)}
                 </span>
-                <div className="bg-slate-50 dark:bg-slate-700/25 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors border border-slate-200 dark:border-slate-700 rounded-lg p-4 shadow-sm">
+                <div className="bg-[var(--surface-highlight)]/40 hover:bg-[var(--surface-highlight)] transition-colors border border-[var(--border-color)] rounded-lg p-4 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-3">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                      <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                         {item.type}
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">#{item.id}</span>
+                        <span className="text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] px-1.5 py-0.5 rounded border border-[var(--border-color)]">#{item.id}</span>
                       </h4>
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1"><Calendar className="w-3.5 h-3.5" />{item.timestamp}</div>
+                      <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] mt-1"><Calendar className="w-3.5 h-3.5" />{item.timestamp}</div>
                     </div>
                     <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border ${getStatusColor(item.status)}`}>{item.status}</span>
                   </div>
-                  <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-800 p-3 rounded border border-slate-100 dark:border-slate-700">{item.details}</div>
+                  <div className="text-sm text-[var(--text-primary)] leading-relaxed bg-[var(--bg-card)] p-3 rounded border border-[var(--border-color)]">{item.details}</div>
                 </div>
               </div>
             ))}
           </div>
         )}
         {hasMore && (
-          <div className="mt-8 text-center pt-6 border-t border-slate-100 dark:border-slate-700/50">
+          <div className="mt-8 text-center pt-6 border-t border-[var(--border-color)]">
             <button onClick={handleLoadMore} disabled={loadingMore}
-              className="px-6 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-900/30 rounded-lg font-medium text-sm inline-flex items-center gap-2">
+              className="px-6 py-2 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-lg font-medium text-sm inline-flex items-center gap-2">
               {loadingMore ? <LoadingIndicator type="line-spinner" size="xs" /> : <RefreshCw className="w-4 h-4" />} {t.loadMore}
             </button>
           </div>

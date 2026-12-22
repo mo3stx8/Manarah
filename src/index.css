@@ -19,112 +19,143 @@
     font-family: 'Readex Pro', sans-serif !important;
   }
 
+  /* ── Manarah Maritime Design System (Light, default) ──────────────── */
+  /* Blend of Smart Maritime Operations (energetic deep-ocean blue) and */
+  /* NSL B2B Maritime Cargo (refined steel structure).                  */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 206 37% 96%;
+    --foreground: 203 33% 21%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 203 33% 21%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 203 33% 21%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 198 83% 32%;
+    --primary-foreground: 204 42% 98%;
 
-    --secondary: 210 40% 90%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 201 39% 93%;
+    --secondary-foreground: 203 33% 21%;
 
-    --muted: 210 40% 90%;
-    --muted-foreground: 215 16% 40%;
+    --muted: 204 38% 95%;
+    --muted-foreground: 206 14% 39%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 201 56% 92%;
+    --accent-foreground: 200 67% 35%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 9 65% 54%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 85%;
-    --input: 214.3 31.8% 85%;
-    --ring: 222.2 84% 4.9%;
+    --border: 204 32% 88%;
+    --input: transparent;
+    --input-background: #e9f0f5;
+    --switch-background: #c6d2db;
+    --ring: 198 83% 32%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
 
-    /* Custom Design System Variables (Light) */
-    --bg-primary: #f8fafc;
+    --chart-1: 198 83% 32%;
+    --chart-2: 198 58% 43%;
+    --chart-3: 186 68% 42%;
+    --chart-4: 32 80% 55%;
+    --chart-5: 203 60% 40%;
+
+    /* Custom Design System Variables (Manarah Light) */
+    --bg-primary: #f2f6f9;
     --bg-card: #ffffff;
     --surface: #ffffff;
-    --surface-highlight: #f1f5f9;
-    --border-color: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --surface-highlight: #e6eff4;
+    --border-color: #d6e2ea;
+    --text-primary: #243a48;
+    --text-secondary: #4f6678;
+    --text-muted: #758996;
+    --text-disabled: #a6b5c0;
+    --primary-light: #dfeef6;
 
     /* Glassmorphism (Light) */
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(0, 0, 0, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(36, 58, 72, 0.08);
 
-    /* Sidebar Theme (Light) */
-    --sidebar-bg: rgba(255, 255, 255, 0.8);
-    --sidebar-fg: #0f172a;
-    --sidebar-hover: rgba(59, 130, 246, 0.1);
-    --sidebar-active: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    --sidebar-border: rgba(0, 0, 0, 0.05);
+    /* Sidebar Theme — deep ocean navy block, active in both modes */
+    --sidebar-bg: #17232e;
+    --sidebar-fg: #e9f1f6;
+    --sidebar-hover: rgba(46, 134, 171, 0.18);
+    --sidebar-active: linear-gradient(135deg, #2e86ab 0%, #0a4a66 100%);
+    --sidebar-border: rgba(255, 255, 255, 0.08);
 
     /* Status Colors */
-    --success: 142.1 70.6% 45.3%;
-    --warning: 37.9 90.2% 51.2%;
-    --danger: 0 84.2% 60.2%;
-    --info: 199 89% 48%;
+    --success: 148 55% 40%;
+    --warning: 32 80% 55%;
+    --danger: 9 65% 54%;
+    --info: 198 58% 43%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 206 36% 9%;
+    --foreground: 203 42% 94%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 205 38% 13%;
+    --card-foreground: 203 42% 94%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 205 38% 13%;
+    --popover-foreground: 203 42% 94%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 200 61% 57%;
+    --primary-foreground: 205 50% 12%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 204 39% 17%;
+    --secondary-foreground: 203 42% 94%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 206 39% 12%;
+    --muted-foreground: 204 15% 62%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 203 35% 25%;
+    --accent-foreground: 200 45% 82%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 9 61% 58%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 203 33% 19%;
+    --input: transparent;
+    --input-background: #15222d;
+    --switch-background: #33506a;
+    --ring: 200 61% 57%;
 
-    /* Custom Design System Variables (Dark) */
-    --bg-primary: #0f172a;
-    --bg-card: #1e293b;
-    --surface: #1e293b;
-    --surface-highlight: #0f172a;
-    --border-color: #334155;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
+    /* Custom Design System Variables (Manarah Dark) */
+    --bg-primary: #0e171e;
+    --bg-card: #14222c;
+    --surface: #14222c;
+    --surface-highlight: #1b2a36;
+    --border-color: #20333f;
+    --text-primary: #e9f1f6;
+    --text-secondary: #8fa6b5;
+    --text-muted: #6e8493;
+    --text-disabled: #476075;
+    --primary-light: #1e3b50;
 
     /* Glassmorphism (Dark) */
-    --glass-bg: rgba(30, 41, 59, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(14, 23, 30, 0.72);
+    --glass-border: rgba(233, 241, 246, 0.08);
 
-    /* Sidebar Theme (Dark) */
-    --sidebar-bg: rgba(15, 23, 42, 0.6);
-    --sidebar-fg: #f8fafc;
-    --sidebar-hover: rgba(59, 130, 246, 0.1);
-    --sidebar-active: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    --sidebar-border: rgba(255, 255, 255, 0.05);
+    /* Sidebar Theme (Dark) — same deep ocean navy block */
+    --sidebar-bg: #17232e;
+    --sidebar-fg: #e9f1f6;
+    --sidebar-hover: rgba(46, 134, 171, 0.2);
+    --sidebar-active: linear-gradient(135deg, #2e86ab 0%, #0a4a66 100%);
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+
+    --chart-1: 200 61% 57%;
+    --chart-2: 198 58% 50%;
+    --chart-3: 186 68% 48%;
+    --chart-4: 32 80% 58%;
+    --chart-5: 203 60% 55%;
+
+    /* Status Colors */
+    --success: 148 55% 47%;
+    --warning: 32 80% 58%;
+    --danger: 9 61% 60%;
+    --info: 198 58% 52%;
   }
 }
 
@@ -159,12 +190,12 @@
   /* Fix native select options */
   select option {
     background-color: #ffffff;
-    color: #0f172a;
+    color: #243a48;
   }
 
   .dark select option {
-    background-color: #1e293b;
-    color: #ffffff;
+    background-color: #14222c;
+    color: #e9f1f6;
   }
 
   /* Webkit calendar icons */

@@ -88,23 +88,23 @@ export function PortReport({ language }: PortReportProps) {
   };
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full space-y-6">
+    <div className="p-6 min-h-full space-y-6">
       {/* Search Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">{isRTL ? 'التقرير التنظيمي للميناء' : 'Regulatory Port Report'}</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{isRTL ? 'استخراج تقارير رسمية معتمدة' : 'Generate official certified reports'}</p>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]">{isRTL ? 'التقرير التنظيمي للميناء' : 'Regulatory Port Report'}</h1>
+        <p className="text-[var(--text-secondary)] text-sm mt-1">{isRTL ? 'استخراج تقارير رسمية معتمدة' : 'Generate official certified reports'}</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 shadow-sm">
+      <div className="card-base p-6">
         <div className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 space-y-1">
-            <label className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
+            <label className="text-[var(--text-secondary)] text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
               <Ship className="w-3.5 h-3.5" />{isRTL ? 'اسم السفينة' : 'Vessel Name'}
             </label>
             <select
               value={selectedVessel}
               onChange={(e) => setSelectedVessel(e.target.value)}
-              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg px-3 py-2 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors [&>option]:bg-[var(--bg-primary)]"
             >
               <option value="">{isRTL ? '— اختر سفينة —' : '— Select a Vessel —'}</option>
               {vessels.map(v => <option key={v.id} value={v.name}>{v.name}</option>)}
@@ -112,21 +112,21 @@ export function PortReport({ language }: PortReportProps) {
           </div>
 
           <div className="flex-1 space-y-1">
-            <label className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
+            <label className="text-[var(--text-secondary)] text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5" />{isRTL ? 'تاريخ الهدف' : 'Target Date'}
             </label>
             <input
               type="date"
               value={targetDate}
               onChange={(e) => setTargetDate(e.target.value)}
-              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors"
+              className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg px-3 py-2 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors"
             />
           </div>
 
           <button
             onClick={handleFetchReport}
             disabled={fetchingReport || !selectedVessel}
-            className="bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-600 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2 whitespace-nowrap min-w-[140px] justify-center"
+            className="bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed text-primary-foreground px-6 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2 whitespace-nowrap min-w-[140px] justify-center"
           >
             {fetchingReport ? <LoadingIndicator type="line-spinner" size="xs" className="text-white" /> : <><Search className="w-4 h-4" />{isRTL ? 'عرض التقرير' : 'View Report'}</>}
           </button>
@@ -136,12 +136,12 @@ export function PortReport({ language }: PortReportProps) {
       {/* Report Preview */}
       {report ? (
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-4 p-4 bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-900/30 rounded-lg">
-            <div className="flex items-center gap-2 text-green-700 dark:text-green-400 font-medium">
+          <div className="flex items-center justify-between gap-4 p-4 bg-[var(--success)]/10 border border-[hsl(var(--success))]/20 rounded-lg">
+            <div className="flex items-center gap-2 text-[hsl(var(--success))] font-medium">
               <CheckCircle className="w-5 h-5" />
               {isRTL ? 'تم إنشاء التقرير' : 'Report Synthesized Successfully'}
             </div>
-            <button onClick={handlePrint} className="bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2">
+            <button onClick={handlePrint} className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2">
               <Download className="w-4 h-4" />{isRTL ? 'استخراج PDF' : 'Extract as PDF'}
             </button>
           </div>
@@ -251,9 +251,9 @@ export function PortReport({ language }: PortReportProps) {
           </div>
         </div>
       ) : selectedVessel && !fetchingReport ? (
-        <div className="bg-white dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg p-16 text-center">
-          <FileText className="w-14 h-14 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
-          <p className="text-slate-500 dark:text-slate-400 font-medium">{isRTL ? 'اختر معايير التقرير واضغط "عرض"' : 'Select report criteria and click "View"'}</p>
+        <div className="card-base p-16 text-center border border-dashed">
+          <FileText className="w-14 h-14 text-[var(--text-disabled)] mx-auto mb-4" />
+          <p className="text-[var(--text-secondary)] font-medium">{isRTL ? 'اختر معايير التقرير واضغط "عرض"' : 'Select report criteria and click "View"'}</p>
         </div>
       ) : null}
     </div>

@@ -1,164 +1,194 @@
-# Manarah Port Management System
 
-An enterprise-grade, role-based Port Operations and Logistics Management System designed for Manarah Port. This application integrates a high-performance **Laravel 12** REST API with a modern **React 18 / Vite / TypeScript** frontend, offering real-time updates, dual-language support (English/Arabic), and specialized modules for every port operation role.
+# Manarah Port — Smart Maritime Operations & Cargo Management
 
----
 
-## 🏗️ Project Overview
+> An enterprise-grade, role-based port operations and logistics management platform for Manarah Port Authority.
 
-The Manarah Port Management System automates and tracks vessel arrivals, berthing operations, cargo manifests, discharge requests, and wharf storage capacities. It supports five core user roles, each with custom dashboards and specialized actions:
-
-### 👥 User Roles & Features
-
-*   **🚢 Shipping Agent**:
-    *   Submit and track Anchorage Requests and Arrival Notifications.
-    *   Upload cargo manifests (XML/JSON) and track clearance progress.
-    *   Monitor assigned vessel activities and request port clearances.
-*   **👮 Port Officer**:
-    *   Manage berthing allocations and real-time vessel traffic.
-    *   Record operational event logs (pilots, tugboats, draft levels).
-    *   Issue port clearances and view historical vessel logs.
-*   **🏭 Wharf Manager**:
-    *   Monitor cargo storage area capacities and wharf utilization rates.
-    *   Review and approve cargo discharge requests.
-    *   Track container distributions across various warehouses/yards.
-*   **💼 Trader**:
-    *   Submit requests for cargo discharging and container retrieval.
-    *   Track container locations, clearance status, and delivery schedules.
-*   **👔 Executive (Port Authority)**:
-    *   Authorize critical anchorage and arrival approvals.
-    *   Manage system users and registration requests.
-    *   Review operational/financial analytics reports.
-    *   Trigger emergency exit protocols and review auditable decision logs.
+Manarah Port unifies vessel traffic, berthing, cargo manifests, discharge requests, and wharf storage into a single operations hub. It pairs a **Laravel REST API** with a **React + Vite + TypeScript** client, delivering real-time updates, full **English / Arabic (RTL)** localization, and dedicated dashboards for every port role.
 
 ---
 
-## 🛠️ Technology Stack
+## ✨ Highlights
 
-*   **Frontend**: React 18, Vite, TypeScript, Tailwind CSS, Radix UI Primitives, Lucide Icons, Axios, TanStack React Query, React Hook Form, Recharts.
-*   **Backend**: Laravel 12, Laravel Sanctum (Bearer Token Auth), Spatie Laravel Permission (RBAC), Laravel Reverb (WebSocket server), Barryvdh DomPDF.
-*   **Database**: SQLite (default/local) or MySQL.
+- **Five role-specific portals** — Shipping Agent, Port Officer, Wharf Manager, Trader, and Executive.
+- **Real-time operations** via Laravel Reverb WebSockets (arrivals, status changes, notifications).
+- **Dual-language UI** — English (LTR) and Arabic (RTL) with mirrored layouts.
+- **RBAC security** powered by Spatie Laravel Permission + Laravel Sanctum bearer tokens.
+- **Digital signature capture** for authenticating approvals and clearances.
+- **Responsive design** with a light/dark themed maritime design system.
+
+---
+
+## 🧱 Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React 18 · Vite · TypeScript · Tailwind CSS · Radix UI · Lucide Icons · Axios · TanStack Query · React Hook Form · Recharts |
+| **Backend** | Laravel 12 · Sanctum · Spatie Permission (RBAC) · Reverb (WebSockets) · DomPDF |
+| **Database** | MySQL (recommended) or SQLite |
+
+---
+
+## 👥 User Roles
+
+| Role | Key Responsibilities |
+| :--- | :--- |
+| **Shipping Agent** | Submit anchorage requests & arrival notifications · upload cargo manifests (XML/JSON) · track clearances · monitor assigned vessels |
+| **Port Officer** | Manage berthing & live vessel traffic · log operational events (pilots, tugs, drafts) · issue port clearances |
+| **Wharf Manager** | Monitor cargo storage & wharf utilization · approve discharge requests · track container distribution |
+| **Trader** | Request cargo discharge & container retrieval · track container location and delivery status |
+| **Executive** | Authorize anchorage/arrival approvals · manage users & registrations · review operational & financial reports · trigger emergency protocols |
 
 ---
 
 ## 📋 Prerequisites
 
-Ensure your development environment meets the following requirements:
-*   **PHP** `>= 8.2`
-*   **Composer** `>= 2.0`
-*   **Node.js** `>= 18.0` (with `npm`)
-*   **SQLite** or **MySQL** database server
+- **PHP** `>= 8.2` (with the `pdo_mysql`, `pdo_sqlite`, and `openssl` extensions)
+- **Composer** `>= 2.0`
+- **Node.js** `>= 18` and **npm**
+- **MySQL** server (e.g. via XAMPP) **or** SQLite
+- **Redis** (optional — only if you switch queue/cache drivers)
 
 ---
 
-## 🚀 Setup & Installation Guide
+## 🚀 Getting Started
 
-Follow these steps to set up both the backend API and the frontend client.
+### 1. Backend
 
-### 1. Backend Configuration
+```bash
+cd backend
+cp .env.example .env        # Unix/macOS
+composer install
+php artisan key:generate
+```
 
-1.  Navigate to the backend directory:
-    ```bash
-    cd backend
-    ```
+Configure your database in `backend/.env`:
 
-2.  Create your environment configuration file:
-    ```bash
-    copy .env.example .env
-    # Or 'cp .env.example .env' on Unix-like systems
-    ```
+```env
+# MySQL (recommended — create the database first)
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=Manarah_DB
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-3.  Install composer dependencies:
-    ```bash
-    composer install
-    ```
+> **Note (XAMPP users):** the same credentials above work with XAMPP's bundled MySQL (`127.0.0.1:3306`, root with an empty password by default).
 
-4.  Generate the application key:
-    ```bash
-    php artisan key:generate
-    ```
+Then run migrations and seed default roles, permissions, test data, and users:
 
-5.  Configure your database:
-    *   **SQLite (Default)**: Ensure your `.env` contains:
-        ```env
-        DB_CONNECTION=sqlite
-        ```
-        Then, create the database file (Laravel 12 will usually prompt to create it automatically, or you can create it manually):
-        ```bash
-        # On Windows (PowerShell)
-        New-Item -ItemType File -Path database/database.sqlite -Force
-        # On Unix/macOS
-        touch database/database.sqlite
-        ```
-    *   **MySQL**: Create a database named `Manarah_DB` in your MySQL server, then update your `.env`:
-        ```env
-        DB_CONNECTION=mysql
-        DB_HOST=127.0.0.1
-        DB_PORT=3306
-        DB_DATABASE=Manarah_DB
-        DB_USERNAME=your_username
-        DB_PASSWORD=your_password
-        ```
+```bash
+php artisan migrate --seed
+```
 
-6.  Run migrations and seed default database records (roles, permissions, test data, and default users):
-    ```bash
-    php artisan migrate --seed
-    ```
+Start the API and background workers:
 
-7.  Run the backend development server and background workers:
-    ```bash
-    composer run dev
-    ```
-    > [!NOTE]
-    > This command runs a concurrent process setup including the Laravel local server (`php artisan serve` on port `8000`), the database queue listener (`php artisan queue:listen`), and log tailing (`php artisan pail`).
+```bash
+composer run dev
+```
 
-8.  In a separate terminal window, start the WebSockets (Reverb) server to enable real-time notifications:
-    ```bash
-    php artisan reverb:start
-    ```
+In a **second terminal**, start the WebSocket server for real-time notifications:
 
----
+```bash
+php artisan reverb:start
+```
 
-### 2. Frontend Configuration
+### 2. Frontend
 
-1.  Navigate back to the project root directory:
-    ```bash
-    cd ..
-    ```
+In a separate terminal, from the project root:
 
-2.  Install npm packages:
-    ```bash
-    npm install
-    ```
+```bash
+npm install
+npm run dev
+```
 
-3.  Start the Vite dev server:
-    ```bash
-    npm run dev
-    ```
-
-4.  Open your browser and navigate to the local address displayed in your terminal (typically `http://localhost:5173`).
+Open the local URL shown by Vite (default `http://localhost:3000`). The backend listens on `http://localhost:8000`. CORS is configured to allow any `localhost` / `127.0.0.1` origin and port during local development.
 
 ---
 
 ## 🔑 Default Seeded Accounts
 
-The database seeder configures the following default users for testing. All accounts share the same default password:
+All seeded accounts share the password:
 
-🔒 **Password**: `password`
+🔒 **Password:** `password`
 
-| Role | Email Address | Description |
-| :--- | :--- | :--- |
-| **Shipping Agent** | `agent@example.com` | Manages vessels, manifest files, and anchorage requests. |
-| **Port Officer** | `officer@example.com` | Manages active vessels, logs operational tasks, and berthing. |
-| **Wharf Manager** | `wharf@example.com` | Manages storage capacities and cargo discharge approvals. |
-| **Trader** | `trader@example.com` | Manages cargo discharge applications and tracks containers. |
-| **Executive** | `executive@example.com` | Accesses statistics, approves registration, and oversees operations. |
+| Role | Email Address |
+| :--- | :--- |
+| **Shipping Agent** | `agent@manarah.port` |
+| **Port Officer** | `officer@manarah.port` |
+| **Wharf Manager** | `wharf@manarah.port` |
+| **Trader** | `trader@manarah.port` |
+| **Executive** | `executive@manarah.port` |
 
 ---
 
-## 🌐 Features & Integration Notes
+## 🗂️ Project Structure
 
-*   **Internationalization (i18n)**: Fully supports English (LTR) and Arabic (RTL). Toggle languages at the top navigation bar or under Account Settings.
-*   **Real-time Operations**: Connected to Laravel Reverb. When a vessel arrives or status updates are processed, notifications will instantly dispatch to relevant dashboards.
-*   **Signature Capture**: Includes an HTML5 Canvas signature pad under Account Settings and approval pages for authentic digital signing.
-*   **Idle Timeout**: Logged-in users will automatically log out after 5 minutes of inactivity to protect sensitive port data.
+```
+Manarah/
+├── backend/                  # Laravel 12 REST API
+│   ├── app/
+│   │   ├── Http/Controllers/ # API controllers (auth, agent, clearance, ...)
+│   │   ├── Models/           # Eloquent models (Vessel, Wharf, Container, ...)
+│   │   └── Services/         # Business logic & domain services
+│   ├── database/
+│   │   ├── migrations/       # Schema migrations
+│   │   └── seeders/          # Roles, users, and rich test data
+│   ├── routes/
+│   │   └── api.php           # REST endpoint definitions
+│   ├── phpunit.xml           # Test config (SQLite in-memory)
+│   └── .env                  # Environment configuration
+└── src/                      # React + Vite + TypeScript frontend
+    ├── components/           # UI components & role portals
+    ├── contexts/             # App-wide React context providers
+    ├── pages/  (via router)  # Route-level screens
+    ├── services/             # API clients
+    ├── utils/                # Helpers & i18n translations
+    └── index.css             # Design system tokens
+```
+
+---
+
+## ✅ Tests
+
+Backend test suites run against an isolated **in-memory SQLite** database, so they never touch your development data:
+
+```bash
+cd backend
+php artisan test
+```
+
+---
+
+## 📦 Useful Commands
+
+| Task | Command |
+| :--- | :--- |
+| Seed fresh data | `php artisan migrate:fresh --seed` |
+| Start queue listener | `php artisan queue:listen` |
+| Watch logs (Laravel) | `php artisan pail` |
+| Production frontend build | `npm run build` |
+| Type-check frontend | `npm run build` (TS via Vite) |
+
+---
+
+## 🌐 Feature & Integration Notes
+
+- **Internationalization** — Full English (LTR) and Arabic (RTL) support. Toggle in the top navigation bar or Account Settings.
+- **Real-time operations** — Laravel Reverb pushes vessel arrivals and status updates to relevant dashboards instantly.
+- **Signature capture** — HTML5 canvas signature pad under Account Settings and approval screens for authentic digital signing.
+- **Idle timeout** — Unattended users are automatically signed out after 5 minutes of inactivity to protect sensitive port data.
+
+---
+
+## 🧪 Environment Notes (Local Development)
+
+- CORS intentionally permits **any `localhost`/`127.0.0.1` origin on any port** so the frontend can run on whichever port you prefer during development. Tighten this to explicit origins in production.
+- The security-header middleware is comprehensive; in production ensure the app runs over HTTPS so `Strict-Transport-Security` is applied.
+
+---
+
+## 📄 License
+
+Copyright © 2026 SiliconCove

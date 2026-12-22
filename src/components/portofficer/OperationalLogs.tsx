@@ -167,21 +167,21 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
 
   if (loading) {
     return (
-      <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full flex items-center justify-center">
+      <div className="p-6 min-h-full flex items-center justify-center">
         <LoadingIndicator type="line-spinner" size="lg" label={isRTL ? 'جاري تحميل البيانات...' : 'Loading data...'} />
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-slate-50 dark:bg-slate-900 min-h-full space-y-6">
+    <div className="p-6 min-h-full space-y-6">
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">
             {isRTL ? 'السجلات التشغيلية' : 'Operational Logs'}
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          <p className="text-[var(--text-secondary)] text-sm mt-1">
             {isRTL ? 'سجل كامل لجميع العمليات والإجراءات' : 'Complete Audit Trail of All Operations'}
           </p>
         </div>
@@ -189,7 +189,7 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
           <button
             onClick={loadData}
             disabled={loading}
-            className="border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center"
+            className="border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--surface-highlight)] hover:text-[var(--text-primary)] px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50 min-w-[100px] justify-center"
           >
             {loading ? <LoadingIndicator type="line-spinner" size="xs" /> : <RefreshCw className="w-4 h-4" />}
             {isRTL ? 'تحديث' : 'Refresh'}
@@ -197,7 +197,7 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="bg-blue-900 hover:bg-blue-800 text-white dark:bg-blue-800 dark:hover:bg-blue-700 px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center gap-2 disabled:opacity-50"
           >
             {exporting ? <LoadingIndicator type="line-spinner" size="xs" /> : <Download className="w-4 h-4" />}
             {isRTL ? 'تصدير السجلات' : 'Export Logs'}
@@ -206,21 +206,21 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 shadow-sm">
+      <div className="card-base p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Filter className="w-4 h-4 text-slate-400" />
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{isRTL ? 'تصفية السجلات' : 'Filter Logs'}</h2>
+          <Filter className="w-4 h-4 text-[var(--text-muted)]" />
+          <h2 className="text-base font-semibold text-[var(--text-primary)]">{isRTL ? 'تصفية السجلات' : 'Filter Logs'}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-[var(--text-secondary)] text-xs font-semibold uppercase tracking-wider mb-2">
               {isRTL ? 'نوع الإجراء' : 'Action Type'}
             </label>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors"
+              className="w-full px-3 py-2 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors [&>option]:bg-[var(--bg-primary)]"
             >
               <option value="all">{isRTL ? 'جميع الإجراءات' : 'All Actions'}</option>
               <option value="assign_berth">{isRTL ? 'تعيين رصيف' : 'Berth Assignment'}</option>
@@ -238,45 +238,45 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
           </div>
 
           <div>
-            <label className="block text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-[var(--text-secondary)] text-xs font-semibold uppercase tracking-wider mb-2">
               {isRTL ? 'التاريخ' : 'Date'}
             </label>
             <div className="relative">
-              <Calendar className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none`} />
+              <Calendar className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)] pointer-events-none`} />
               <input
                 type="date"
                 value={filterDate}
                 onChange={(e) => setFilterDate(e.target.value)}
-                className={`w-full ${isRTL ? 'pr-10' : 'pl-10'} py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors`}
+                className={`w-full ${isRTL ? 'pr-10' : 'pl-10'} py-2 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors`}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-[var(--text-secondary)] text-xs font-semibold uppercase tracking-wider mb-2">
               {isRTL ? 'بحث بالسفينة' : 'Search Vessel'}
             </label>
             <div className="relative">
-              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none`} />
+              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)] pointer-events-none`} />
               <input
                 type="text"
                 value={searchVessel}
                 onChange={(e) => setSearchVessel(e.target.value)}
                 placeholder={isRTL ? 'اسم السفينة...' : 'Vessel name...'}
-                className={`w-full ${isRTL ? 'pr-10' : 'pl-10'} py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900/20 transition-colors`}
+                className={`w-full ${isRTL ? 'pr-10' : 'pl-10'} py-2 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors`}
               />
             </div>
           </div>
         </div>
 
         {(filterType !== 'all' || filterDate || searchVessel) && (
-          <div className="mt-4 flex items-center justify-between bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/30 rounded-lg p-3">
-            <p className="text-blue-700 dark:text-blue-400 text-sm">
+          <div className="mt-4 flex items-center justify-between bg-primary/10 border border-primary/20 rounded-lg p-3">
+            <p className="text-primary text-sm">
               {isRTL ? `عرض ${filteredLogs.length} من ${logs.length} سجل` : `Showing ${filteredLogs.length} of ${logs.length} logs`}
             </p>
             <button
               onClick={() => { setFilterType('all'); setFilterDate(''); setSearchVessel(''); }}
-              className="text-blue-700 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-200 text-sm font-medium transition-colors"
+              className="text-primary hover:opacity-80 text-sm font-medium transition-colors"
             >
               {isRTL ? 'إعادة تعيين التصفية' : 'Reset Filters'}
             </button>
@@ -285,8 +285,8 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
       </div>
 
       {/* Logs Timeline */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50 mb-5 pb-3 border-b border-slate-200 dark:border-slate-700">
+      <div className="card-base p-6">
+        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-5 pb-3 border-b border-[var(--border-color)]">
           {isRTL ? 'سجل الأنشطة' : 'Activity Timeline'}
         </h2>
 
@@ -294,7 +294,7 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
           {filteredLogs.map((log) => (
             <div
               key={log.id}
-              className="bg-slate-50 dark:bg-slate-700/25 border border-slate-200 dark:border-slate-700 rounded-lg p-4 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors duration-200"
+              className="bg-[var(--surface-highlight)]/40 border border-[var(--border-color)] rounded-lg p-4 hover:bg-[var(--surface-highlight)] transition-colors duration-200"
             >
               <div className="flex items-start gap-4">
                 <div className={`p-3 rounded-lg ${getActionIconBg(log.action)} flex-shrink-0`}>
@@ -303,8 +303,8 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-slate-900 dark:text-slate-50 font-semibold">{log.vessel}</h3>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">{log.timestamp}</span>
+                    <h3 className="text-[var(--text-primary)] font-semibold">{log.vessel}</h3>
+                    <span className="text-xs text-[var(--text-secondary)] flex-shrink-0">{log.timestamp}</span>
                   </div>
 
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -312,22 +312,22 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
                       {getActionLabel(log.action)}
                     </span>
                     {log.wharf && (
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
                         {log.wharf}
                       </span>
                     )}
                     {log.clearanceId && (
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border-color)]">
                         {log.clearanceId}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-2">{log.details}</p>
+                  <p className="text-[var(--text-secondary)] text-sm mb-2">{log.details}</p>
 
-                  <div className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
+                  <div className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
                     <span>{isRTL ? 'بواسطة:' : 'By:'}</span>
-                    <span className="font-medium text-blue-700 dark:text-blue-400">{log.officer}</span>
+                    <span className="font-medium text-primary">{log.officer}</span>
                   </div>
                 </div>
               </div>
@@ -337,8 +337,8 @@ export function OperationalLogs({ language }: OperationalLogsProps) {
 
         {filteredLogs.length === 0 && (
           <div className="text-center py-12">
-            <FileText className="w-14 h-14 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
-            <p className="text-slate-500 dark:text-slate-400">{isRTL ? 'لا توجد سجلات متطابقة مع المعايير المحددة' : 'No logs match the selected criteria'}</p>
+            <FileText className="w-14 h-14 text-[var(--text-disabled)] mx-auto mb-4" />
+            <p className="text-[var(--text-secondary)]">{isRTL ? 'لا توجد سجلات متطابقة مع المعايير المحددة' : 'No logs match the selected criteria'}</p>
           </div>
         )}
       </div>

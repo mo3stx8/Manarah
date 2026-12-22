@@ -36,7 +36,7 @@ class VesselSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         // Retrieve existing users to map permissions and ownership securely without changing them
-        $agent = User::where('email', 'agent@example.com')->first();
+        $agent = User::where('email', 'agent@manarah.port')->first();
         if (!$agent) {
             $agent = User::first(); // Fallback
         }
@@ -46,9 +46,9 @@ class VesselSeeder extends Seeder
             return;
         }
 
-        $trader = User::where('email', 'trader@example.com')->first();
+        $trader = User::where('email', 'trader@manarah.port')->first();
         $traderId = $trader ? $trader->id : (User::where('role', 'trader')->first()?->id ?: 22);
-        $officer = User::where('email', 'officer@example.com')->first();
+        $officer = User::where('email', 'officer@manarah.port')->first();
 
         // Get all available wharves and storage areas to dynamically assign
         $wharves = Wharf::all();

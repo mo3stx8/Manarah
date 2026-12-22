@@ -43,7 +43,9 @@ function App() {
     () => (localStorage.getItem(LANG_KEY) as Language) ?? 'ar'
   );
   const [user, setUser] = useState<User | null>(null);
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  const [theme, setTheme] = useState<'light' | 'dark'>(
+    () => (localStorage.getItem('app-theme') as 'light' | 'dark') ?? 'light'
+  );
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
 
   useEffect(() => {
@@ -131,7 +133,11 @@ function App() {
   }, [language]);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    setTheme(prev => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('app-theme', next);
+      return next;
+    });
   };
 
   if (isLoadingAuth) {

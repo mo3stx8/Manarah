@@ -50,7 +50,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Create test users
         $user = User::firstOrCreate(
-            ['email' => 'agent@example.com'],
+            ['email' => 'agent@manarah.port'],
             [
                 'name' => 'Test Agent',
                 'verified' => true,
@@ -60,7 +60,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $user->assignRole($agentRole);
 
         $user = User::firstOrCreate(
-            ['email' => 'officer@example.com'],
+            ['email' => 'officer@manarah.port'],
             [
                 'name' => 'Test Officer',
                 'verified' => true,
@@ -70,7 +70,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $user->assignRole($officerRole);
 
         $user = User::firstOrCreate(
-            ['email' => 'wharf@example.com'],
+            ['email' => 'wharf@manarah.port'],
             [
                 'name' => 'Test Wharf Manager',
                 'verified' => true,
@@ -80,7 +80,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $user->assignRole($wharfRole);
 
         $user = User::firstOrCreate(
-            ['email' => 'trader@example.com'],
+            ['email' => 'trader@manarah.port'],
             [
                 'name' => 'Test Trader',
                 'verified' => true,
@@ -90,7 +90,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $user->assignRole($traderRole);
 
         $user = User::firstOrCreate(
-            ['email' => 'executive@example.com'],
+            ['email' => 'executive@manarah.port'],
             [
                 'name' => 'Test Executive',
                 'verified' => true,
