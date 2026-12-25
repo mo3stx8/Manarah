@@ -1,66 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Manarah Port — Smart Maritime Operations & Cargo
+Management 
+An enterprise-grade, role-based port operations and logistics management platform for Manarah Port Authority. 
+Manarah Port unifies vessel traffic, berthing, cargo manifests, discharge requests, and wharf storage into a single operations hub. It pairs a
+Laravel REST API with a React + Vite + TypeScript client, delivering real-time updates, full English / Arabic (RTL) localization, and dedicated
+dashboards for every port role. 
+ ✨ Highlights 
+Five role-specific portals — Shipping Agent, Port Officer, Wharf Manager, Trader, and Executive.
+Real-time operations via Laravel Reverb WebSockets (arrivals, status changes, notifications).
+Dual-language UI — English (LTR) and Arabic (RTL) with mirrored layouts.
+RBAC security powered by Spatie Laravel Permission + Laravel Sanctum bearer tokens.
+Digital signature capture for authenticating approvals and clearances.
+Responsive design with a light/dark themed maritime design system. 
+ 🧱 Technology StackLayer TechnologyFrontend React 18 · Vite · TypeScript · Tailwind CSS · Radix UI · Lucide Icons · Axios · TanStack Query · React Hook Form · RechartsBackend Laravel 12 · Sanctum · Spatie Permission (RBAC) · Reverb (WebSockets) · DomPDFDatabase MySQL (recommended) or SQLite 
+ 👥 User RolesRole Key ResponsibilitiesShipping Agent Submit anchorage requests & arrival notifications · upload cargo manifests (XML/JSON) · track clearances · monitor assigned
+vesselsPort Officer Manage berthing & live vessel traffic · log operational events (pilots, tugs, drafts) · issue port clearancesWharf Manager Monitor cargo storage & wharf utilization · approve discharge requests · track container distributionTrader Request cargo discharge & container retrieval · track container location and delivery statusExecutive Authorize anchorage/arrival approvals · manage users & registrations · review operational & financial reports · trigger
+emergency protocols 📋 Prerequisites 
+PHP >= 8.2 (with the pdo_mysql, pdo_sqlite, and openssl extensions)
+Composer >= 2.0
+Node.js >= 18 and npm
+MySQL server (e.g. via XAMPP) or SQLite
+Redis (optional — only if you switch queue/cache drivers) 
+ 🚀 Getting Started 
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+1. Backend 
+cd backend
+cp .env.example .envcomposer install
+php artisan key:generate
 
-## About Laravel
+# Unix/macOS
+Configure your database in backend/.env: 
+# MySQL (recommended — create the database first)
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306DB_DATABASE=Manarah_DB
+DB_USERNAME=root
+DB_PASSWORD=
+ Note (XAMPP users): the same credentials above work with XAMPP’s bundled MySQL (127.0.0.1:3306, root with an empty
+password by default). 
+Then run migrations and seed default roles, permissions, test data, and users: 
+php artisan migrate --seed
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Start the API and background workers: 
+composer run dev
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+In a second terminal, start the WebSocket server for real-time notifications: 
+php artisan reverb:start
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. Frontend 
+In a separate terminal, from the project root: 
+npm install
+npm run dev
 
-## Learning Laravel
+Open the local URL shown by Vite (default http://localhost:3000). The backend listens on http://localhost:8000. CORS is configured to
+allow any localhost / 127.0.0.1 origin and port during local development. 
+ 🔑 Default Seeded Accounts 
+All seeded accounts share the password: 
+🔒 Password: passwordRole Email AddressShipping Agent agent@manarah.portPort Officer officer@manarah.portWharf Manager wharf@manarah.portTrader trader@manarah.portExecutive executive@manarah.port 
+ 🗂️ Project Structure 
+Manarah/
+├── backend/ # Laravel 12 REST API
+│ ├── app/
+│ │ ├── Http/Controllers/ # API controllers (auth, agent, clearance, ...)
+│ │ ├── Models/ # Eloquent models (Vessel, Wharf, Container, ...)
+│ │ └── Services/ # Business logic & domain services
+│ ├── database/
+│ │ ├── migrations/ # Schema migrations
+│ │ └── seeders/ # Roles, users, and rich test data
+│ ├── routes/
+│ │ └── api.php # REST endpoint definitions
+│ ├── phpunit.xml # Test config (SQLite in-memory)
+│ └── .env # Environment configuration
+└── src/ # React + Vite + TypeScript frontend
+├── components/ # UI components & role portals
+├── contexts/ # App-wide React context providers
+├── pages/ (via router) # Route-level screens
+├── services/ # API clients
+├── utils/ # Helpers & i18n translations
+└── index.css # Design system tokens
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+✅ Tests 
+Backend test suites run against an isolated in-memory SQLite database, so they never touch your development data: 
+cd backend
+php artisan test
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+ 📦 Useful CommandsTask CommandSeed fresh data php artisan migrate:fresh --seedStart queue listener php artisan queue:listenWatch logs (Laravel) php artisan pailProduction frontend build npm run buildType-check frontend npm run build (TS via Vite) 
+ 🌐 Feature & Integration Notes 
+Internationalization — Full English (LTR) and Arabic (RTL) support. Toggle in the top navigation bar or Account Settings.
+Real-time operations — Laravel Reverb pushes vessel arrivals and status updates to relevant dashboards instantly.
+Signature capture — HTML5 canvas signature pad under Account Settings and approval screens for authentic digital signing.
+Idle timeout — Unattended users are automatically signed out after 5 minutes of inactivity to protect sensitive port data. 
+ 🧪 Environment Notes (Local Development) 
+CORS intentionally permits any localhost/127.0.0.1 origin on any port so the frontend can run on whichever port you prefer during
+development. Tighten this to explicit origins in production.
+The security-header middleware is comprehensive; in production ensure the app runs over HTTPS so Strict-Transport-Security is
+applied. 
+ 📄 License 
+Copyright © 2026 SiliconCov
