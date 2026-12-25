@@ -1,7 +1,6 @@
 
 # Manarah Port — Smart Maritime Operations & Cargo Management
 
-
 > An enterprise-grade, role-based port operations and logistics management platform for Manarah Port Authority.
 
 Manarah Port unifies vessel traffic, berthing, cargo manifests, discharge requests, and wharf storage into a single operations hub. It pairs a **Laravel REST API** with a **React + Vite + TypeScript** client, delivering real-time updates, full **English / Arabic (RTL)** localization, and dedicated dashboards for every port role.
